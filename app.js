@@ -23,6 +23,7 @@ function render() {
     filter.append(new Option(reason, reason))
   filter.value = issues.some((i) => i.reason === previous) ? previous : ''
   const stats = el('stats')
+  const old = Array.from(stats.querySelectorAll('b'), (b) => b.textContent)
   stats.replaceChildren()
   const legacy = issues.filter((i) => i.reason === 'Legacy Windows path limit').length
   for (const [n, label] of [
@@ -31,7 +32,8 @@ function render() {
     [paths.reduce((m, p) => Math.max(m, p.length), 0), 'Max relative length'],
   ]) {
     const box = document.createElement('div')
-    box.className = 'count'
+    box.className =
+      old.length && old[stats.children.length] !== String(n) ? 'count changed' : 'count'
     const num = document.createElement('b')
     num.textContent = n
     box.append(num, label)
@@ -74,6 +76,12 @@ function render() {
     )
     a.download = 'pathport.json'
     a.click()
+    el('save').textContent = '✓ JSON ready'
+    el('save').classList.add('ready')
+    setTimeout(() => {
+      el('save').textContent = 'JSON ↓'
+      el('save').classList.remove('ready')
+    }, 1600)
     setTimeout(() => URL.revokeObjectURL(a.href), 5000)
   }
 }

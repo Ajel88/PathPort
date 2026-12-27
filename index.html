@@ -337,6 +337,90 @@
           display: none;
         }
       }
+      .count b {
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .count {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      #stats .count.changed b {
+        animation: roll 0.28s cubic-bezier(0.2, 1, 0.25, 1);
+      }
+      @keyframes roll {
+        from {
+          transform: translateY(7px);
+          opacity: 0.25;
+        }
+      }
+      #save.ready {
+        background: #dcfce9;
+        color: #175234;
+      }
+      #result article {
+        clear: both;
+      }
+      #summary {
+        font-variant-numeric: tabular-nums;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+
+      button {
+        transition:
+          transform 0.32s cubic-bezier(0.16, 1.7, 0.34, 1),
+          background-color 0.2s,
+          color 0.2s,
+          box-shadow 0.2s;
+      }
+      button:active:not(:disabled) {
+        transform: scale(0.953);
+        transition: transform 0.08s;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #3985eb;
+        outline-offset: 3px;
+      }
+      button {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      input[type='number'],
+      time,
+      output {
+        font-variant-numeric: tabular-nums;
+      }
+      @media (hover: hover) {
+        button:hover:not(:disabled) {
+          transform: translateY(-1px);
+        }
+        button:active:not(:disabled) {
+          transform: scale(0.96);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+          scroll-behavior: auto !important;
+        }
+        button:hover:not(:disabled),
+        button:active:not(:disabled) {
+          transform: none;
+        }
+      }
     </style>
   </head>
   <body>
