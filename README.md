@@ -4,6 +4,8 @@
 
 Check a Git project for names that commonly break Windows checkouts.
 
+Import a UTF-8 text list up to 5 MiB or paste the paths. Filter findings by rule and use Locate to select a conflicting entry. Edits affect the text only. JSON export includes all findings.
+
 ## Example
 
 A Linux checkout can contain both `src/Card.tsx` and `src/card.tsx`. On a case-insensitive filesystem those paths collide. PathPort also checks directory names, reserved devices such as `aux.txt`, trailing dots and spaces, invalid characters and long paths.
@@ -20,4 +22,4 @@ Case folding uses JavaScript uppercase conversion. Windows filesystem settings a
 
 ## Local use
 
-Keep `index.html` and `core.js` together and open the HTML file in a modern browser. Run `node test.js` with Node 24 to check the core logic. No package install is required.
+Keep `index.html`, `app.js` and `core.js` together and open the HTML file in a modern browser. Run `node test.js` with Node 24 to check the core logic. No package install is required.
