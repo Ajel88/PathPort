@@ -9,7 +9,22 @@ const tips = {
   'Legacy Windows path limit': 'Try a shorter checkout directory or reduce nesting.',
   'Component over 255 characters': 'Shorten this individual file or directory name.',
 }
+
+let previousList = null
+function rememberList() {
+  if (input.value.length <= 5242880) previousList = input.value
+  else previousList = null
+}
+el('undo').onclick = () => {
+  if (previousList === null) return
+  input.value = previousList
+  previousList = null
+  render()
+}
+input.onbeforeinput = rememberList
 function render() {
+  el('undo').disabled = previousList === null
+
   const rows = input.value.split(/\r?\n/),
     paths = rows.filter(Boolean)
   const issues = inspect(paths, el('folder').value)
@@ -88,6 +103,7 @@ function render() {
 input.onscroll = () => (el('numbers').scrollTop = input.scrollTop)
 el('filter').onchange = input.oninput = el('folder').oninput = render
 el('clear').onclick = () => {
+  rememberList()
   input.value = ''
   render()
   input.focus()
@@ -106,10 +122,13 @@ el('file').onchange = async (e) => {
   if (!file) return
   e.target.value = ''
   if (file.size > 5 * 1024 ** 2) return alert('Use the CLI for lists over 5 MiB.')
-  input.value = await file.text()
+  const text = await file.text()
+  rememberList()
+  input.value = text
   render()
 }
 el('sample').onclick = () => {
+  if (input.value) rememberList()
   input.value =
     'README.md\nsrc/Card.tsx\nsrc/card.tsx\ndocs/aux.txt\nassets/logo.svg\nnotes/why?.md'
   el('filter').value = ''

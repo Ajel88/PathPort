@@ -6,6 +6,8 @@ Check a Git project for names that commonly break Windows checkouts.
 
 Import a UTF-8 text list up to 5 MiB or paste the paths. Filter findings by rule and use Locate to select a conflicting entry. Edits affect the text only. JSON export includes all findings.
 
+Undo edit restores the previous path list after a text edit, import, example load or Clear. Only one previous list is kept, up to 5,242,880 characters, until the page reloads.
+
 ## Example
 
 A Linux checkout can contain both `src/Card.tsx` and `src/card.tsx`. On a case-insensitive filesystem those paths collide. PathPort also checks directory names, reserved devices such as `aux.txt`, trailing dots and spaces, invalid characters and long paths.
