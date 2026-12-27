@@ -25,3 +25,7 @@ Case folding uses JavaScript uppercase conversion. Windows filesystem settings a
 ## Local use
 
 Keep `index.html`, `app.js` and `core.js` together and open the HTML file in a modern browser. Run `node test.js` with Node 24 to check the core logic. No package install is required.
+
+## Privacy and deployment
+
+Your path list and checkout directory are processed in this tab. JSON reports include filenames. The public app does not need a service API key. Never embed private tokens in the HTML or JavaScript. Use fictional examples for public issues. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) logs visitor IP addresses.
